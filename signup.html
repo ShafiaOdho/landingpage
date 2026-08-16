@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account / Sign Up — BBSHRRDB × MUET Mechanical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen overflow-x-hidden bg-slate-900 text-slate-800">
+
+    <!-- BACKGROUND IMAGE WITH GRADIENT OVERLAY -->
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 blur-[3px]">
+            <img src="mehran-gate.webp" alt="Mehran University Gate" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-br from-[#071915]/90 via-[#0a5c4a]/80 to-[#022C22]/90"></div>
+        <div class="absolute inset-0 bg-[#0ea5e9]/10"></div>
+    </div>
+
+    <!-- NAVIGATION HEADER -->
+    <header class="relative z-20 py-4 px-6 max-w-7xl mx-auto flex items-center justify-between">
+        <a href="page.html" class="flex items-center gap-3 text-white hover:opacity-90 transition-opacity">
+            <img src="images-removebg-preview.png" alt="MUET Logo" class="h-10 w-auto object-contain">
+            <div class="leading-tight text-xs">
+                <span class="font-bold text-sm block tracking-tight">BBSHRRDB × MUET</span>
+                <span class="text-emerald-300 font-medium">Mechanical Engg. Dept.</span>
+            </div>
+        </a>
+        <a href="page.html" class="text-xs font-semibold text-white/90 bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-2 rounded-full transition-all flex items-center gap-1.5">
+            <span>← Back to Home</span>
+        </a>
+    </header>
+
+    <!-- MAIN SIGNUP CONTAINER -->
+    <div class="min-h-[90vh] flex items-center justify-center p-4 py-8">
+        <main class="flex flex-col md:flex-row w-full max-w-[1020px] min-h-[640px] border border-white/20 bg-white rounded-3xl shadow-2xl overflow-hidden">
+            
+            <!-- LEFT PANEL: BRANDING & FEATURES -->
+            <div class="md:w-[40%] p-8 md:p-10 bg-gradient-to-br from-[#0a5c4a] via-[#0f9d70] to-[#0ea5e9] text-white flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div>
+                    <!-- DUAL LOGOS -->
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-14 h-14 bg-white rounded-full p-1 shadow-md flex items-center justify-center">
+                            <img src="images-removebg-preview.png" alt="MUET Logo" class="w-full h-full object-contain">
+                        </div>
+                        <div class="w-14 h-14 bg-white rounded-full p-0.5 shadow-md flex items-center justify-center overflow-hidden">
+                            <img src="gov.jpg" alt="Govt Logo" class="w-full h-full object-cover rounded-full">
+                        </div>
+                    </div>
+
+                    <h1 class="text-3xl font-extrabold leading-tight">Create Portal Account</h1>
+                    <p class="mt-4 text-sm text-emerald-50 leading-relaxed">
+                        Register as a Student or Teacher to access course schedules, practical lab attendance, and certified training resources.
+                    </p>
+                </div>
+
+                <div class="mt-8 space-y-3.5 text-xs text-emerald-100 border-t border-white/20 pt-6">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm shrink-0">👤</span>
+                        <span>Student Registration & Course Tracking</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm shrink-0">🎓</span>
+                        <span>Teacher & Instructor Faculty Access</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-sm shrink-0">📜</span>
+                        <span>Sindh Government Certified Portal</span>
+                    </div>
+                </div>
+
+                <div class="mt-8 text-[11px] text-white/70">
+                    © 2026 BBSHRRDB Govt. of Sindh × MUET Jamshoro
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: SIGN UP FORM -->
+            <div class="w-full md:w-[60%] p-8 md:p-10 flex flex-col justify-between bg-white overflow-y-auto max-h-[85vh]">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-2xl font-extrabold text-slate-900">Create New Account</h2>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Batch II Portal</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6">Select your account type and fill in the required registration details.</p>
+
+                    <!-- ACCOUNT ROLE TYPE SELECTOR -->
+                    <div class="mb-5">
+                        <label class="mb-2 block text-xs font-bold text-slate-700 uppercase tracking-wider">Account Type</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="role-student-btn" data-role="student"
+                                class="signup-role-btn h-[60px] rounded-xl border border-emerald-600 bg-emerald-50 font-bold text-xs text-slate-800 hover:bg-emerald-100 transition-all flex items-center justify-center gap-3 shadow-sm ring-2 ring-emerald-300 active-role">
+                                <span class="text-xl">👤</span>
+                                <div class="text-left">
+                                    <span class="block font-bold">Student</span>
+                                    <span class="text-[10px] text-slate-500 font-normal">Enrolled Trainee</span>
+                                </div>
+                            </button>
+
+                            <button type="button" id="role-teacher-btn" data-role="teacher"
+                                class="signup-role-btn h-[60px] rounded-xl border border-slate-200 bg-slate-50 font-bold text-xs text-slate-800 hover:bg-emerald-50 hover:border-emerald-600 transition-all flex items-center justify-center gap-3 shadow-sm">
+                                <span class="text-xl">🎓</span>
+                                <div class="text-left">
+                                    <span class="block font-bold">Teacher / Faculty</span>
+                                    <span class="text-[10px] text-slate-500 font-normal">MUET Instructor</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORM FIELDS GRID -->
+                    <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                        <!-- FULL NAME -->
+                        <div>
+                            <label for="fullname" class="mb-1.5 block text-xs font-bold text-slate-700">Full Name *</label>
+                            <input id="fullname" type="text" placeholder="e.g. Ali Ahmed Khan"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div>
+                            <label for="email" class="mb-1.5 block text-xs font-bold text-slate-700">Email Address *</label>
+                            <input id="email" type="email" placeholder="e.g. ali@gmail.com"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+
+                        <!-- CNIC / NATIONAL ID -->
+                        <div>
+                            <label for="cnic" class="mb-1.5 block text-xs font-bold text-slate-700">CNIC / B-Form No. *</label>
+                            <input id="cnic" type="text" placeholder="e.g. 41304-1234567-1"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+
+                        <!-- PHONE NUMBER -->
+                        <div>
+                            <label for="phone" class="mb-1.5 block text-xs font-bold text-slate-700">Mobile Phone *</label>
+                            <input id="phone" type="text" placeholder="e.g. 0319-3014648"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+
+                        <!-- TRADE / DEPARTMENT SELECTOR -->
+                        <div class="sm:col-span-2">
+                            <label for="trade-select" class="mb-1.5 block text-xs font-bold text-slate-700">Trade / Course Department *</label>
+                            <select id="trade-select" class="h-[42px] w-full rounded-xl border border-slate-300 px-3 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all bg-white">
+                                <option value="">-- Select Your Enrolled Trade --</option>
+                                <option value="Inspection & Quality Control">Inspection & Quality Control (QA/QC)</option>
+                                <option value="Occupational Safety & Health">Occupational Safety & Health (HSE)</option>
+                                <option value="Robotics & Automatic Systems">Robotics & Automatic Systems</option>
+                                <option value="AutoCAD Design & Drafting">AutoCAD Design & Drafting</option>
+                                <option value="Web Development with Python">Web Development with Python</option>
+                                <option value="Python Programming with AI">Python Programming with AI</option>
+                                <option value="Electrical Vehicle Technician">Electrical Vehicle Technician (EV)</option>
+                                <option value="Solar Energy Technician">Solar Energy Technician (PV)</option>
+                                <option value="CCTV Installation & Surveillance">CCTV Installation & Surveillance</option>
+                                <option value="HVACR Technician">HVACR Technician (Air Conditioning)</option>
+                                <option value="Machinist (Lathe & Milling)">Machinist (Lathe & Milling)</option>
+                                <option value="Welder Technician (SMAW/TIG)">Welder Technician (SMAW/TIG)</option>
+                            </select>
+                        </div>
+
+                        <!-- DYNAMIC ROLE FIELD (Student Roll No / Teacher Faculty ID) -->
+                        <div class="sm:col-span-2">
+                            <label id="role-id-label" for="role-id" class="mb-1.5 block text-xs font-bold text-slate-700">Matric / Seat No. (Student) *</label>
+                            <input id="role-id" type="text" placeholder="Enter your seat number or roll number"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div>
+                            <label for="signup-password" class="mb-1.5 block text-xs font-bold text-slate-700">Password *</label>
+                            <input id="signup-password" type="password" placeholder="Min. 6 characters"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div>
+                            <label for="confirm-password" class="mb-1.5 block text-xs font-bold text-slate-700">Confirm Password *</label>
+                            <input id="confirm-password" type="password" placeholder="Re-enter password"
+                                class="h-[42px] w-full rounded-xl border border-slate-300 px-3.5 text-xs text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all">
+                        </div>
+                    </div>
+
+                    <!-- TERMS CHECKBOX -->
+                    <div class="flex items-center gap-2 text-xs mb-5">
+                        <input id="terms" type="checkbox" class="rounded accent-emerald-600 w-4 h-4">
+                        <label for="terms" class="text-slate-600">I agree to the <a href="#" class="text-emerald-700 font-bold hover:underline">BBSHRRDB × MUET Terms of Portal Service</a></label>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <button id="signupButton" type="button"
+                        class="h-[46px] w-full rounded-xl bg-gradient-to-r from-[#0a5c4a] via-[#0f9d70] to-[#0ea5e9] text-sm font-bold text-white shadow-lg hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+                        <span>Create Account</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+
+                    <p id="signup-message" class="mt-3 text-center text-xs font-semibold"></p>
+                </div>
+
+                <!-- SIGN IN LINK FOOTER -->
+                <div class="pt-5 border-t border-slate-100 text-center text-xs text-slate-600">
+                    Already have an account? 
+                    <a href="login.html" class="font-bold text-emerald-700 hover:underline">Sign In / Member Login →</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const roleBtns = document.querySelectorAll(".signup-role-btn");
+            const roleIdLabel = document.getElementById("role-id-label");
+            const roleIdInput = document.getElementById("role-id");
+            const signupBtn = document.getElementById("signupButton");
+            const message = document.getElementById("signup-message");
+
+            let currentRole = "student";
+
+            // ROLE SELECTION SWITCHER
+            roleBtns.forEach(btn => {
+                btn.addEventListener("click", function() {
+                    currentRole = this.getAttribute("data-role");
+                    roleBtns.forEach(b => {
+                        b.classList.remove("border-emerald-600", "bg-emerald-50", "ring-2", "ring-emerald-300");
+                        b.classList.add("border-slate-200", "bg-slate-50");
+                    });
+                    this.classList.add("border-emerald-600", "bg-emerald-50", "ring-2", "ring-emerald-300");
+                    this.classList.remove("border-slate-200", "bg-slate-50");
+
+                    if (currentRole === "teacher") {
+                        roleIdLabel.textContent = "Faculty Designation / MUET Employee ID *";
+                        roleIdInput.placeholder = "e.g. Asst. Professor / EMP-8492";
+                    } else {
+                        roleIdLabel.textContent = "Matric / Seat No. (Student) *";
+                        roleIdInput.placeholder = "Enter your seat number or roll number";
+                    }
+                });
+            });
+
+            // SIGN UP FORM SUBMIT VALIDATION
+            signupBtn.addEventListener("click", function() {
+                const fullname = document.getElementById("fullname").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const cnic = document.getElementById("cnic").value.trim();
+                const phone = document.getElementById("phone").value.trim();
+                const trade = document.getElementById("trade-select").value;
+                const roleId = roleIdInput.value.trim();
+                const pass = document.getElementById("signup-password").value.trim();
+                const confirmPass = document.getElementById("confirm-password").value.trim();
+                const terms = document.getElementById("terms").checked;
+
+                if (!fullname || !email || !cnic || !phone || !trade || !roleId || !pass || !confirmPass) {
+                    message.textContent = "Please fill in all required fields marked with *.";
+                    message.className = "mt-3 text-center text-xs font-semibold text-red-600";
+                    return;
+                }
+
+                if (pass.length < 6) {
+                    message.textContent = "Password must be at least 6 characters long.";
+                    message.className = "mt-3 text-center text-xs font-semibold text-red-600";
+                    return;
+                }
+
+                if (pass !== confirmPass) {
+                    message.textContent = "Passwords do not match. Please re-enter.";
+                    message.className = "mt-3 text-center text-xs font-semibold text-red-600";
+                    return;
+                }
+
+                if (!terms) {
+                    message.textContent = "You must agree to the Terms of Service.";
+                    message.className = "mt-3 text-center text-xs font-semibold text-red-600";
+                    return;
+                }
+
+                message.textContent = `Account Registration Successful as ${currentRole.toUpperCase()}! Redirecting to login...`;
+                message.className = "mt-3 text-center text-xs font-semibold text-emerald-700";
+
+                setTimeout(() => {
+                    alert(`Account created successfully for ${fullname} (${currentRole.toUpperCase()})! You may now sign in.`);
+                    window.location.href = "login.html";
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>

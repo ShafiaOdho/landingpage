@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus Gallery — BBSHRRDB × MUET Mechanical</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            deep: '#0a5c4a',
+            mid: '#0f9d70',
+            light: '#14b8a6',
+            sky: '#0ea5e9',
+            dark: '#071915',
+            ink: '#0b1a1f',
+            bg: '#f8faf9'
+          }
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          display: ['Space Grotesk', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace']
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --grad-primary: linear-gradient(135deg, #0a5c4a 0%, #0f9d70 50%, #0ea5e9 100%);
+    --grad-dark: linear-gradient(135deg, #071915 0%, #0b2923 100%);
+    --paper: #f8faf9;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #0b1a1f;
+    background-color: var(--paper);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  .grad-text {
+    background: var(--grad-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .grad-bg {
+    background: var(--grad-primary);
+  }
+
+  .hero-wash {
+    background: linear-gradient(135deg, rgba(7, 25, 21, 0.95) 0%, rgba(10, 92, 74, 0.90) 50%, rgba(14, 165, 233, 0.85) 100%);
+  }
+
+  /* Gallery Item Hover Effects */
+  .gallery-card {
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 35px -15px rgba(10, 92, 74, 0.22);
+  }
+
+  .gallery-card .img-zoom {
+    transition: transform 0.5s ease;
+  }
+  .gallery-card:hover .img-zoom {
+    transform: scale(1.08);
+  }
+
+  /* Filter pills */
+  .filter-pill {
+    transition: all 0.25s ease;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0f9d70;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-brand-mid selection:text-white">
+
+<!-- TOP NOTICE BAR -->
+<div class="bg-brand-dark text-white/90 text-xs py-2 px-4 border-b border-white/10">
+  <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-amber-400"></span>
+      <span class="font-medium">Admissions Closed (Deadline 10 August 2026)</span>
+      <span class="hidden md:inline text-white/40">|</span>
+      <span class="hidden md:inline text-white/80">Batch II Student & Faculty Portal Active</span>
+    </div>
+    <div class="flex items-center gap-4 text-[11px] text-white/80">
+      <span>📞 Helpline: <a href="tel:03193014648" class="font-semibold text-emerald-300 hover:underline">0319-3014648</a></span>
+      <a href="login.html" class="underline hover:text-emerald-300 font-semibold">Member Login</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER / NAVIGATION -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all duration-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    
+    <!-- LEFT CORNER: LOGO 1 -->
+    <a href="page.html#top" class="flex items-center gap-3 group focus:outline-none rounded-xl p-1 shrink-0 whitespace-nowrap">
+      <img src="images-removebg-preview.png" alt="MUET Mechanical Department Logo" class="h-12 w-auto object-contain shrink-0 transition-transform group-hover:scale-105">
+      <div class="leading-tight shrink-0 whitespace-nowrap">
+        <div class="flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <span class="font-display font-bold text-lg text-brand-ink tracking-tight shrink-0 whitespace-nowrap">BBSHRRDB</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-brand-deep/10 text-brand-deep shrink-0 whitespace-nowrap inline-block">× MUET</span>
+        </div>
+        <p class="text-xs font-medium text-slate-500 shrink-0 whitespace-nowrap">Dept. of Mechanical Engineering</p>
+        <p class="text-[10px] text-brand-mid font-bold tracking-wide uppercase shrink-0 whitespace-nowrap">MUET Jamshoro</p>
+      </div>
+    </a>
+
+    <!-- CENTER NAV LINKS (Desktop) -->
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-slate-700 whitespace-nowrap">
+      <a href="page.html#top" class="hover:text-brand-deep transition-colors py-2 whitespace-nowrap">Home</a>
+      <a href="page.html#trades" class="hover:text-brand-deep transition-colors py-2 whitespace-nowrap">Trades (12)</a>
+      <a href="page.html#why" class="hover:text-brand-deep transition-colors py-2 whitespace-nowrap">Why Join</a>
+      <a href="gallery.html" class="py-2 text-brand-deep font-bold border-b-2 border-brand-mid flex items-center gap-1.5 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-brand-mid shrink-0"></span>Campus Gallery
+      </a>
+      <a href="page.html#faq" class="hover:text-brand-deep transition-colors py-2 whitespace-nowrap">FAQ</a>
+      <a href="page.html#contact" class="hover:text-brand-deep transition-colors py-2 whitespace-nowrap">Contact</a>
+    </nav>
+
+    <!-- RIGHT CORNER: LOGO 2 + CTA -->
+    <div class="flex items-center gap-3.5 shrink-0 whitespace-nowrap">
+      <div class="flex items-center gap-2.5 border-r border-slate-200 pr-4 hidden sm:flex shrink-0 whitespace-nowrap">
+        <img src="gov.jpg" alt="Govt of Sindh BBSHRRDB Emblem" class="w-12 h-12 rounded-full object-cover shrink-0 shadow-sm" title="BBSHRRDB - Govt. of Sindh">
+        <div class="hidden xl:block text-left text-[11px] leading-tight shrink-0 whitespace-nowrap">
+          <p class="font-bold text-slate-900 whitespace-nowrap">Govt. of Sindh</p>
+          <p class="text-[10px] text-slate-500 font-medium whitespace-nowrap">BBSHRRDB Board</p>
+        </div>
+      </div>
+
+      <!-- MEMBER SIGN IN & SIGN UP BUTTONS -->
+      <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+        <a href="login.html" class="border border-slate-300 text-slate-700 hover:border-brand-deep hover:text-brand-deep text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full transition-all shrink-0 whitespace-nowrap">
+          Sign In
+        </a>
+        <a href="signup.html" class="grad-bg text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-md shadow-brand-mid/20 hover:brightness-110 transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap">
+          <span class="whitespace-nowrap">Sign Up</span> →
+        </a>
+      </div>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 focus:outline-none shrink-0">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 pt-3 pb-6 space-y-3">
+    <a href="page.html#top" class="block py-2 text-sm font-semibold text-slate-800 hover:text-brand-deep">Home</a>
+    <a href="page.html#trades" class="block py-2 text-sm font-semibold text-slate-800 hover:text-brand-deep">Trades (12)</a>
+    <a href="gallery.html" class="block py-2 text-sm font-bold text-brand-deep">Campus Gallery 📸</a>
+    <a href="page.html#faq" class="block py-2 text-sm font-semibold text-slate-800 hover:text-brand-deep">FAQ</a>
+    <a href="page.html#contact" class="block py-2 text-sm font-semibold text-slate-800 hover:text-brand-deep">Contact Us</a>
+  </div>
+</header>
+
+<!-- GALLERY HERO SECTION -->
+<section class="relative overflow-hidden bg-brand-dark py-16 md:py-20 text-white">
+  <div class="absolute inset-0 z-0 opacity-40">
+    <img src="image.webp" alt="Background" class="w-full h-full object-cover">
+  </div>
+  <div class="absolute inset-0 hero-wash z-0"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto px-4 text-center space-y-4">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-mono font-bold uppercase tracking-wider">
+      <span>📸 BATCH II IN ACTION</span>
+    </div>
+    
+    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white">
+      Campus & Workshop Gallery
+    </h1>
+    
+    <p class="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+      A visual glance inside classroom lectures, hands-on mechanical workshops, safety training, and student activities at the Department of Mechanical Engineering, MUET Jamshoro.
+    </p>
+
+    <div class="pt-2 flex justify-center gap-3 text-xs text-emerald-300 font-medium">
+      <span>✨ Real Trainees</span> • <span>🛠️ 80% Practical Labs</span> • <span>🎓 MUET Campus</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  
+  <!-- CATEGORY FILTER TABS -->
+  <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" role="tablist">
+    <button data-cat="all" class="filter-pill active bg-brand-deep text-white text-xs font-bold px-5 py-2.5 rounded-xl border border-transparent shadow">
+      All Photos <span class="bg-white/20 text-white px-2 py-0.5 rounded-md text-[11px] ml-1">14</span>
+    </button>
+    <button data-cat="workshop" class="filter-pill bg-white text-slate-700 text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50">
+      🛠️ Workshops & Practical Labs <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-[11px] ml-1">6</span>
+    </button>
+    <button data-cat="classroom" class="filter-pill bg-white text-slate-700 text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50">
+      📚 Classrooms & Lectures <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-[11px] ml-1">4</span>
+    </button>
+    <button data-cat="activities" class="filter-pill bg-white text-slate-700 text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50">
+      🎓 Student Activities & Events <span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md text-[11px] ml-1">4</span>
+    </button>
+  </div>
+
+  <!-- GALLERY GRID -->
+  <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    
+    <!-- ITEM 1 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="classroom" onclick="openLightbox(0)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.02 PM.jpeg" alt="Interactive Engineering Lecture" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase tracking-wider">Classroom</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Interactive Engineering Lecture</h3>
+        <p class="text-slate-500 text-xs mt-1">Theory session with senior MUET faculty</p>
+      </div>
+    </div>
+
+    <!-- ITEM 2 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="workshop" onclick="openLightbox(1)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.02 PM (1).jpeg" alt="Hands-On Mechanical Workshop" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase tracking-wider">Workshop</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Hands-On Mechanical Workshop</h3>
+        <p class="text-slate-500 text-xs mt-1">Students operating precision machines</p>
+      </div>
+    </div>
+
+    <!-- ITEM 3 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="workshop" onclick="openLightbox(2)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.03 PM.jpeg" alt="Machine Tool Practical Session" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase tracking-wider">Workshop</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Machine Tool Practical Session</h3>
+        <p class="text-slate-500 text-xs mt-1">Machining and metal component shaping</p>
+      </div>
+    </div>
+
+    <!-- ITEM 4 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="classroom" onclick="openLightbox(3)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.03 PM (1).jpeg" alt="Theory & Design Discussion" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase tracking-wider">Classroom</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Theory & Technical Drawing</h3>
+        <p class="text-slate-500 text-xs mt-1">Blueprint reading & technical concepts</p>
+      </div>
+    </div>
+
+    <!-- ITEM 5 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="workshop" onclick="openLightbox(4)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.04 PM.jpeg" alt="Faculty Technical Guidance" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase tracking-wider">Workshop</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Faculty Technical Mentorship</h3>
+        <p class="text-slate-500 text-xs mt-1">One-on-one instructor assistance</p>
+      </div>
+    </div>
+
+    <!-- ITEM 6 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="workshop" onclick="openLightbox(5)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.05 PM.jpeg" alt="Instrumentation & Testing Lab" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase tracking-wider">Workshop</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Instrumentation & Testing Lab</h3>
+        <p class="text-slate-500 text-xs mt-1">Testing electrical & mechanical equipment</p>
+      </div>
+    </div>
+
+    <!-- ITEM 7 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="workshop" onclick="openLightbox(6)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.21 PM.jpeg" alt="Specialized Machinery Practice" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase tracking-wider">Workshop</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Specialized Machinery Practice</h3>
+        <p class="text-slate-600 text-xs mt-1">Trainees working with lab tools</p>
+      </div>
+    </div>
+
+    <!-- ITEM 8 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="classroom" onclick="openLightbox(7)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.22 PM.jpeg" alt="Student Group Learning" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase tracking-wider">Classroom</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Student Group Learning</h3>
+        <p class="text-slate-500 text-xs mt-1">Collaborative technical assignments</p>
+      </div>
+    </div>
+
+    <!-- ITEM 9 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="workshop" onclick="openLightbox(8)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.28.09 PM.jpeg" alt="Advanced Equipment Workshop" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800 uppercase tracking-wider">Workshop</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Advanced Equipment Workshop</h3>
+        <p class="text-slate-500 text-xs mt-1">Hands-on experience in MUET labs</p>
+      </div>
+    </div>
+
+    <!-- ITEM 10 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="activities" onclick="openLightbox(9)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.28.10 PM.jpeg" alt="Project Evaluation & Review" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 uppercase tracking-wider">Activities</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Project Evaluation & Review</h3>
+        <p class="text-slate-500 text-xs mt-1">Instructor feedback on practical models</p>
+      </div>
+    </div>
+
+    <!-- ITEM 11 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="activities" onclick="openLightbox(10)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.28.11 PM.jpeg" alt="Batch II Trainees Group" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 uppercase tracking-wider">Activities</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Batch II Trainees Group</h3>
+        <p class="text-slate-500 text-xs mt-1">Group photo of enrolled candidates</p>
+      </div>
+    </div>
+
+    <!-- ITEM 12 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="activities" onclick="openLightbox(11)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.28.12 PM.jpeg" alt="Orientation & Certificate Ceremony" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 uppercase tracking-wider">Activities</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Orientation & Ceremony</h3>
+        <p class="text-slate-500 text-xs mt-1">BBSHRRDB & MUET joint event</p>
+      </div>
+    </div>
+
+    <!-- ITEM 13 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="classroom" onclick="openLightbox(12)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.26.03 PM (2).jpeg" alt="Safety & Compliance Orientation" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 uppercase tracking-wider">Classroom</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Safety & Compliance Lecture</h3>
+        <p class="text-slate-500 text-xs mt-1">HSE rules & laboratory safety guidelines</p>
+      </div>
+    </div>
+
+    <!-- ITEM 14 -->
+    <div class="gallery-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm cursor-pointer group"
+         data-cat="activities" onclick="openLightbox(13)">
+      <div class="relative h-56 overflow-hidden bg-slate-100">
+        <img src="images/WhatsApp Image 2026-08-12 at 6.28.10 PM (1).jpeg" alt="Campus Technical Workshop" class="w-full h-full object-cover img-zoom">
+        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+          <span class="bg-white/20 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            Enlarge Photo
+          </span>
+        </div>
+      </div>
+      <div class="p-4">
+        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 uppercase tracking-wider">Activities</span>
+        <h3 class="font-display font-bold text-sm text-slate-900 mt-1">Department Campus Life</h3>
+        <p class="text-slate-500 text-xs mt-1">Trainee engagement at MUET</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CTA SECTION -->
+<section class="bg-brand-dark text-white py-16">
+  <div class="max-w-5xl mx-auto px-4 text-center space-y-5">
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl">Admissions Closed for Batch II</h2>
+    <p class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto">Enrolled trainees and faculty members can sign in or create an account to access course schedules, lab marks, and attendance.</p>
+    <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+      <a href="login.html"
+         class="grad-bg text-white font-bold text-base px-8 py-3.5 rounded-full shadow-lg hover:scale-105 transition-transform inline-flex items-center gap-2">
+        <span>Member Sign In →</span>
+      </a>
+      <a href="signup.html"
+         class="border border-white/40 text-white hover:bg-white/10 font-bold text-base px-7 py-3.5 rounded-full transition-colors inline-flex items-center gap-2">
+        <span>Create Account</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-950 text-slate-400 py-8 text-xs border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
+    <p>© 2026 BBSHRRDB Govt of Sindh × Department of Mechanical Engineering, MUET Jamshoro. All Rights Reserved.</p>
+    <div class="flex gap-6">
+      <a href="page.html#top" class="hover:text-white">Home</a>
+      <a href="login.html" class="hover:text-white">Member Login</a>
+      <a href="signup.html" class="hover:text-white">Sign Up</a>
+      <a href="page.html#trades" class="hover:text-white">Trade Directory</a>
+      <a href="gallery.html" class="text-emerald-400 font-bold">Campus Gallery</a>
+      <a href="page.html#faq" class="hover:text-white">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX MODAL -->
+<div id="lightbox-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md">
+  <button onclick="closeLightbox()" class="absolute top-5 right-5 text-white hover:text-emerald-400 p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  </button>
+
+  <button onclick="prevPhoto()" class="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-emerald-400 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+
+  <button onclick="nextPhoto()" class="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-emerald-400 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors z-50">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <div class="max-w-4xl w-full max-h-[90vh] flex flex-col items-center justify-center p-2">
+    <img id="lightbox-img" src="" alt="Enlarged gallery photo" class="max-h-[75vh] w-auto object-contain rounded-xl shadow-2xl border border-white/10">
+    
+    <div class="mt-4 text-center text-white space-y-1">
+      <span id="lightbox-cat" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 uppercase tracking-widest inline-block">Category</span>
+      <h3 id="lightbox-title" class="font-display font-bold text-lg">Photo Title</h3>
+      <p id="lightbox-desc" class="text-xs text-slate-300">Photo Description</p>
+      <p id="lightbox-counter" class="text-[11px] text-slate-400 font-mono pt-1">Photo 1 of 14</p>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT LOGIC -->
+<script>
+  // Mobile Nav Toggle
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+  }
+
+  // Gallery Data
+  const galleryItems = [
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.02 PM.jpeg', title: 'Interactive Engineering Lecture', cat: 'Classroom', desc: 'Theory session conducted by MUET Mechanical faculty' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.02 PM (1).jpeg', title: 'Hands-On Mechanical Workshop', cat: 'Workshop', desc: 'Students operating precision industrial machines' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.03 PM.jpeg', title: 'Machine Tool Practical Session', cat: 'Workshop', desc: 'Practical machining and metal component shaping' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.03 PM (1).jpeg', title: 'Theory & Technical Drawing', cat: 'Classroom', desc: 'Blueprint reading & engineering design concepts' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.04 PM.jpeg', title: 'Faculty Technical Mentorship', cat: 'Workshop', desc: 'One-on-one instructor guidance in workshops' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.05 PM.jpeg', title: 'Instrumentation & Testing Lab', cat: 'Workshop', desc: 'Testing electrical & mechanical equipment' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.21 PM.jpeg', title: 'Specialized Machinery Practice', cat: 'Workshop', desc: 'Trainees working with lab tools and machinery' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.22 PM.jpeg', title: 'Student Group Learning', cat: 'Classroom', desc: 'Collaborative technical assignments and discussions' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.28.09 PM.jpeg', title: 'Advanced Equipment Workshop', cat: 'Workshop', desc: 'Hands-on practical experience in MUET labs' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.28.10 PM.jpeg', title: 'Project Evaluation & Review', cat: 'Activities', desc: 'Instructor review of practical student projects' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.28.11 PM.jpeg', title: 'Batch II Trainees Group', cat: 'Activities', desc: 'Group photo of Batch II enrolled candidates' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.28.12 PM.jpeg', title: 'Orientation & Ceremony', cat: 'Activities', desc: 'Joint event by BBSHRRDB & MUET Jamshoro' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.26.03 PM (2).jpeg', title: 'Safety & Compliance Lecture', cat: 'Classroom', desc: 'HSE rules & laboratory safety guidelines' },
+    { src: 'images/WhatsApp Image 2026-08-12 at 6.28.10 PM (1).jpeg', title: 'Department Campus Life', cat: 'Activities', desc: 'Trainee activities at MUET Jamshoro' }
+  ];
+
+  let currentPhotoIndex = 0;
+
+  // Filter Pills Logic
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const cards = document.querySelectorAll('.gallery-card');
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      filterPills.forEach(p => {
+        p.classList.remove('active', 'bg-brand-deep', 'text-white');
+        p.classList.add('bg-white', 'text-slate-700');
+      });
+
+      pill.classList.add('active', 'bg-brand-deep', 'text-white');
+      pill.classList.remove('bg-white', 'text-slate-700');
+
+      const cat = pill.getAttribute('data-cat');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Lightbox Modal Logic
+  const modal = document.getElementById('lightbox-modal');
+  const imgEl = document.getElementById('lightbox-img');
+  const titleEl = document.getElementById('lightbox-title');
+  const catEl = document.getElementById('lightbox-cat');
+  const descEl = document.getElementById('lightbox-desc');
+  const counterEl = document.getElementById('lightbox-counter');
+
+  function openLightbox(index) {
+    currentPhotoIndex = index;
+    updateLightboxContent();
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+  }
+
+  function updateLightboxContent() {
+    const item = galleryItems[currentPhotoIndex];
+    imgEl.src = item.src;
+    titleEl.innerText = item.title;
+    catEl.innerText = item.cat;
+    descEl.innerText = item.desc;
+    counterEl.innerText = `Photo ${currentPhotoIndex + 1} of ${galleryItems.length}`;
+  }
+
+  function nextPhoto() {
+    currentPhotoIndex = (currentPhotoIndex + 1) % galleryItems.length;
+    updateLightboxContent();
+  }
+
+  function prevPhoto() {
+    currentPhotoIndex = (currentPhotoIndex - 1 + galleryItems.length) % galleryItems.length;
+    updateLightboxContent();
+  }
+
+  // Close modal when clicking outside box
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeLightbox();
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('hidden')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPhoto();
+      if (e.key === 'ArrowLeft') prevPhoto();
+    }
+  });
+</script>
+
+</body>
+</html>
